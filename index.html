@@ -639,6 +639,22 @@ const repo={checks:{},remaining:{},priorities:{},sessions:[
 ]};
 /* Comptes-rendus du soir : le plus récent en premier. Rédigés par Claude chaque soir (sauf le dimanche). */
 const reports=[
+{day:'2026-12-01',title:'Compte-rendu du mardi 1er décembre',badge:'De 9 h à 18 h · 4 mises en ligne · 2 projets',
+lead:'Une journée où vos propres mots sont entrés dans l’application : la <b>fiche MITO</b> parle maintenant avec vos phrases, en 4 mises en ligne dans la matinée. Les CGV avancent aussi avec le <b>médiateur CM2C choisi</b>, et Instagram a trouvé son plan pour gagner des abonnées. Bravo pour cette journée.',
+stats:[['≈ 9 h','de 9 h à 18 h, pauses comprises'],['4','mises en ligne dans Chrysalis'],['0','bloquant levé'],['1','tâche terminée']],
+parts:[
+['Date estimée',['L’application serait toujours prête vers le <b>mercredi 30 décembre</b>, comme hier : votre rythme reste stable (environ 8 h par jour, 6 jours sur 7) et la journée a surtout servi à des finitions et des décisions. Le lancement du 11 janvier reste tenable.']],
+['Fiche MITO',['Entre 9 h 18 et 9 h 55 : les trois focus réécrits avec vos phrases, la phrase sur l’hormèse reformulée, l’étape « leur apporter le carburant » et les 4 choses à retenir dictées par vous.']],
+['Vente et paiement',['CGV : l’e-mail contact@om-holistic.co est confirmé, la procédure d’annulation vous a été expliquée et vous avez choisi le médiateur CM2C.','Page de vente : la ligne « Tu as 14 jours pour changer d’avis » est ajoutée sous les prix (capture montrée).','Stripe : un guide pas à pas vous a été envoyé pour la vérification de la société.']],
+['Vidéos Refit',['La promotion MoveKit s’est terminée à 9 h sans achat. Le panier de 27 vidéos reste prêt à 107,73 €, ou tout le catalogue (588 vidéos) à 147,18 €.']],
+['Oracle',['Vos corrections des cartes 6, 8 et 9 sont reportées dans la consigne.']],
+['Notoriété',['Le carrousel « 3 leviers pour réduire ta graisse viscérale » était prévu à 13 h ; sa publication reste à confirmer demain.','Plan pour gagner des abonnées validé : les reels passent à 20 h, avec 3 grilles (créer, publier, lire chaque lundi).','Mini-guides VITAMINE D, MUSCLE et MITO prêts ; FRUCTOSE prêt, à l’arrêt, avec son automatisation ManyChat.','En préparation : le reel fructose de demain 20 h et le reel vitamine D de jeudi 20 h.']],
+['Vidéo Présentation Chrysalis',['Pas de point reçu aujourd’hui.']],
+['Tableau de bord Om-Holistic',['Pas de changement aujourd’hui.']],
+['Décidé avec vous',['Médiateur de la consommation : CM2C.','Adresse de contact : contact@om-holistic.co.','Plan abonnées Instagram : reels à 20 h et 3 grilles.']],
+['En attente de vous',['MoveKit : choisir entre le panier de 27 vidéos (107,73 €) et tout le catalogue (147,18 €).','Adhérer à CM2C, puis je reporte l’adresse postale dans les CGV.','Stripe : terminer la vérification de la société avec le guide envoyé.','Oracle : valider la phrase de la carte 1 et le titre de la carte 9.','Instagram : toucher « Oui, publie et active » pour le mini-guide FRUCTOSE avant le reel de demain, la story de ce soir 20 h 30 et la musique du carrousel.']],
+['À vérifier sur votre téléphone',['La fiche MITO avec vos nouvelles phrases.']]
+]},
 {day:'2026-11-30',title:'Compte-rendu du lundi 30 novembre',badge:'De 8 h 30 à 18 h 30 · 2 mises en ligne · 2 projets',
 lead:'Une journée de décisions et de finitions : le <b>nouveau lecteur de séance Refit est en ligne</b>, le coach vous <b>accueille chaleureusement</b> à la première ouverture, et vous avez tranché beaucoup de questions : <b>Stripe pour les paiements</b>, les 3 séances validées, les vidéos à acheter, l’Oracle. Bravo pour cette journée.',
 stats:[['≈ 10 h','de 8 h 30 à 18 h 30, pauses comprises'],['2','mises en ligne dans Chrysalis'],['0','bloquant levé'],['10','tâches terminées']],
@@ -727,9 +743,9 @@ const notoriete=[
 ['2026-11-28','Balance publié à 12 h 16 avec LEVIER, Ventre republié hier soir, calendrier jusqu’au 27/12 dans Studio Insta ; à décider : carrousel du 1er décembre, outil Musique, base Notion, go Brevo.','Semaine du 30/11 tournée vers les reels, générateur de propositions en route, refonte de Studio Insta en maquettes ; à faire : story et musique de Balance, « Run now » ce soir ; à décider : maquettes, carrousel du 1er décembre, reel du 4.'],
 ['2026-11-27','Ventre programmé à 15 h 30 ; 3 carrousels, guide Ventre et ManyChat VENTRE prêts ; à décider : 4 écrans de l’app, accès Brevo, page séance découverte.','Ventre publié à 15 h 31, guide et page ReFit en ligne, Brevo relié, mot-clé LEVIER ; à décider : go pour republier Ventre, go pour les e-mails Brevo demain matin.']
 ];
-const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30']];
+const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30']];
 /* Habitudes de travail de K (demande du 26/11) : heures de travail approximatives par jour travaillé (première à dernière activité, tous projets ; 20–24/11 = heures déclarées par K). Ajouter une ligne chaque soir. */
-const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10]];
+const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10],['2026-12-01',9]];
 function pace(){let t0=Date.now()-28*86400000,w=workdays.filter(([d])=>Date.parse(d+'T12:00:00+01:00')>=t0),first=Date.parse(w[0][0]+'T00:00:00+01:00'),span=Math.max(7,Math.ceil((Date.now()-first)/86400000)),hpd=w.reduce((v,x)=>v+x[1],0)/w.length,dpw=Math.min(7,w.length/span*7);return {hpd,dpw,perDay:hpd*dpw/7}}
 /* Synthèse par semaine (lundi→dimanche), calculée à partir des comptes-rendus du soir et des heures notées. Mot de la semaine : constante weekNotes, écrite le samedi soir. */
 const weekNotes={'2026-11-23':'Une semaine de lancement très dense : environ 53 h 30 de travail, 56 améliorations en ligne et 6 bloquants levés, dont les sauvegardes et le coach du jour réparé. Votre page Instagram a repris vie avec Ventre et Balance, et le tableau de bord sait maintenant calculer le budget pub. L’application serait prête vers le 22 décembre ; plusieurs réponses vous attendent (Instagram, Brevo, CGV), à prendre à votre rythme.'};
