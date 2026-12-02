@@ -651,6 +651,21 @@ const repo={checks:{},remaining:{},priorities:{},sessions:[
 ]};
 /* Comptes-rendus du soir : le plus récent en premier. Rédigés par Claude chaque soir (sauf le dimanche). */
 const reports=[
+{day:'2026-12-02',title:'Compte-rendu du mercredi 2 décembre',badge:'De 11 h à 18 h · 2 mises en ligne · 3 projets',
+lead:'Une journée pour consolider : le <b>mini-guide FRUCTOSE est en ligne</b>, chaque ouverture venue de ManyChat est maintenant comptée, et vos <b>sauvegardes sont gardées en France</b>. Vous avez aussi posé une feuille de route claire pour l’hébergement, et le décompte du lancement apparaît désormais dans « Mes tâches ». Bravo pour cette journée.',
+stats:[['≈ 7 h','de 11 h à 18 h, pauses comprises'],['2','mises en ligne dans Chrysalis'],['0','bloquant levé'],['3','tâches terminées']],
+parts:[
+['Date estimée',['L’application serait prête vers le <b>vendredi 1er janvier</b>, deux jours plus tard qu’hier : les premières étapes de l’hébergement (sauvegardes, surveillance, essai de charge) ont ajouté environ 6 h de travail avant le lancement. Le lancement du 11 janvier reste tenable.']],
+['Mini-guides',['Publié à 11 h 46 : le mini-guide FRUCTOSE, sur app.chrysaliss.co/decouverte/fructose, avec son message ManyChat actif.','Publié à 11 h 29 : chaque ouverture d’un mini-guide venue de ManyChat est comptée, pour l’écran « Retombées des guides ».']],
+['Hébergement et sauvegardes',['Feuille de route décidée avec vous : la fiabilité avant le coût, par paliers jusqu’à 10 000 comptes.','La copie chiffrée des sauvegardes est maintenant conservée en France, avec un essai d’ouverture et une procédure de reprise.','Restent avant le lancement : la surveillance toutes les 5 minutes avec alerte, la remise en route testée en moins de 30 minutes, et un essai de charge.']],
+['Chrono et Mes tâches',['Votre idée du jour est en place : un encart « Lancement » en haut de « Mes tâches » (date estimée, % fait, compte-rendu d’hier), recopié automatiquement chaque soir.']],
+['Notoriété',['Le carrousel graisse viscérale est bien parti hier à 13 h 02 ; le reel marche était programmé à 13 h.','Nouvelle trame : posts et reels à 20 h, stories à 20 h 30 ; les 32 publications de décembre sont décalées.','Plus aucun reel ne part sans sa vignette ; les carrousels passent au modèle unique ; un ✓ « C’est fait » sur chaque story.','Le reel Musculation de demain est bloqué (des textes passent sous les boutons d’Instagram) ; il est en correction, sans toucher à vos mots.']],
+['Vidéo Présentation Chrysalis',['Pas de point reçu aujourd’hui.']],
+['Tableau de bord Om-Holistic',['Pas de changement aujourd’hui.']],
+['Décidé avec vous',['Hébergement : fiabilité avant coût, par paliers, en restant en France.','Réunir Chrono et « Mes tâches » : l’encart « Lancement » est validé.']],
+['En attente de vous',['Vérifier que rien ne vous manque dans l’encart « Lancement » de « Mes tâches », pour pouvoir arrêter Chrono.','Instagram : « Valider → au stock » pour le reel fructose de ce soir 20 h, revalider le reel Musculation corrigé, et la maquette « Mots-clés et guides ».','Toujours en attente : le choix MoveKit, l’adhésion à CM2C et la vérification Stripe.']],
+['À vérifier sur votre téléphone',['L’encart « Lancement » en haut de « Mes tâches ».','Le mini-guide FRUCTOSE.']]
+]},
 {day:'2026-12-01',title:'Compte-rendu du mardi 1er décembre',badge:'De 9 h à 18 h · 4 mises en ligne · 2 projets',
 lead:'Une journée où vos propres mots sont entrés dans l’application : la <b>fiche MITO</b> parle maintenant avec vos phrases, en 4 mises en ligne dans la matinée. Les CGV avancent aussi avec le <b>médiateur CM2C choisi</b>, et Instagram a trouvé son plan pour gagner des abonnées. Bravo pour cette journée.',
 stats:[['≈ 9 h','de 9 h à 18 h, pauses comprises'],['4','mises en ligne dans Chrysalis'],['0','bloquant levé'],['1','tâche terminée']],
@@ -756,9 +771,9 @@ const notoriete=[
 ['2026-11-28','Balance publié à 12 h 16 avec LEVIER, Ventre republié hier soir, calendrier jusqu’au 27/12 dans Studio Insta ; à décider : carrousel du 1er décembre, outil Musique, base Notion, go Brevo.','Semaine du 30/11 tournée vers les reels, générateur de propositions en route, refonte de Studio Insta en maquettes ; à faire : story et musique de Balance, « Run now » ce soir ; à décider : maquettes, carrousel du 1er décembre, reel du 4.'],
 ['2026-11-27','Ventre programmé à 15 h 30 ; 3 carrousels, guide Ventre et ManyChat VENTRE prêts ; à décider : 4 écrans de l’app, accès Brevo, page séance découverte.','Ventre publié à 15 h 31, guide et page ReFit en ligne, Brevo relié, mot-clé LEVIER ; à décider : go pour republier Ventre, go pour les e-mails Brevo demain matin.']
 ];
-const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30']];
+const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30'],['2026-12-02','2027-01-01']];
 /* Habitudes de travail de K (demande du 26/11) : heures de travail approximatives par jour travaillé (première à dernière activité, tous projets ; 20–24/11 = heures déclarées par K). Ajouter une ligne chaque soir. */
-const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10],['2026-12-01',9]];
+const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10],['2026-12-01',9],['2026-12-02',7]];
 function pace(){let t0=Date.now()-28*86400000,w=workdays.filter(([d])=>Date.parse(d+'T12:00:00+01:00')>=t0),first=Date.parse(w[0][0]+'T00:00:00+01:00'),span=Math.max(7,Math.ceil((Date.now()-first)/86400000)),hpd=w.reduce((v,x)=>v+x[1],0)/w.length,dpw=Math.min(7,w.length/span*7);return {hpd,dpw,perDay:hpd*dpw/7}}
 /* Synthèse par semaine (lundi→dimanche), calculée à partir des comptes-rendus du soir et des heures notées. Mot de la semaine : constante weekNotes, écrite le samedi soir. */
 const weekNotes={'2026-11-23':'Une semaine de lancement très dense : environ 53 h 30 de travail, 56 améliorations en ligne et 6 bloquants levés, dont les sauvegardes et le coach du jour réparé. Votre page Instagram a repris vie avec Ventre et Balance, et le tableau de bord sait maintenant calculer le budget pub. L’application serait prête vers le 22 décembre ; plusieurs réponses vous attendent (Instagram, Brevo, CGV), à prendre à votre rythme.'};
