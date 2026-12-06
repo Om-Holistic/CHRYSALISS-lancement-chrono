@@ -660,6 +660,18 @@ const repo={checks:{},remaining:{},priorities:{},sessions:[
 ]};
 /* Comptes-rendus du soir : le plus récent en premier. Rédigés par Claude chaque soir (sauf le dimanche). */
 const reports=[
+{day:'2026-12-06',title:'Compte-rendu du dimanche 6 décembre',badge:'De 11 h à 12 h · 1 mise en ligne · 1 projet',
+lead:'Un dimanche court mais efficace : la <b>lenteur des calories actives et du coaching du matin</b> avait une cause commune, elle est trouvée et corrigée en moins d’une heure. Bravo.',
+stats:[['≈ 1 h','de 11 h à 12 h'],['1','mise en ligne dans Chrysalis'],['0','bloquant levé'],['2','tâches terminées']],
+parts:[
+['Date estimée',['L’application serait prête vers le <b>samedi 9 janvier</b>, trois jours plus tard qu’hier : ce dimanche court compte comme une journée de travail d’une heure, ce qui fait baisser la moyenne de votre rythme (environ 7 h 30 par jour). Le reste à faire avant le lancement n’a pas bougé (environ 222 h). La date remontera avec les prochaines journées pleines, mais la marge avant le 11 janvier devient faible.']],
+['Lenteurs',['La cause commune est trouvée : toutes les 15 minutes, une copie de sécurité de toute la base (129 Mo) se faisait pendant un enregistrement, et le faisait attendre.','Publié à 11 h 44 : la copie de sécurité se fait maintenant à part, sans faire attendre l’enregistrement.']],
+['Notoriété',['Pas de point reçu aujourd’hui.']],
+['Vidéo Présentation Chrysalis',['Pas de point reçu aujourd’hui.']],
+['Tableau de bord Om-Holistic',['Pas de changement aujourd’hui.']],
+['En attente de vous',['Choisir le lieu de stockage des sauvegardes en France (OVHcloud, Scaleway…).','Toujours en attente : le choix MoveKit, l’adhésion à CM2C, la vérification Stripe, et votre retour sur l’encart « Lancement » de « Mes tâches ».']],
+['À vérifier sur votre téléphone',['Que les calories actives s’enregistrent vite et que le coaching du matin s’affiche vite.']]
+]},
 {day:'2026-12-05',title:'Compte-rendu du samedi 5 décembre',badge:'Journée calme · Instagram seulement',
 lead:'Un samedi plus calme : rien de nouveau dans l’application aujourd’hui, mais Instagram a continué d’avancer, avec le <b>carrousel « 5 voleurs de muscle »</b> prévu ce soir. Prendre une journée plus légère fait aussi partie du rythme. Bravo pour cette semaine.',
 stats:[['—','pas de travail mesuré sur l’application'],['0','mise en ligne dans Chrysalis'],['0','bloquant levé'],['0','tâche terminée']],
@@ -820,9 +832,9 @@ const notoriete=[
 ['2026-11-28','Balance publié à 12 h 16 avec LEVIER, Ventre republié hier soir, calendrier jusqu’au 27/12 dans Studio Insta ; à décider : carrousel du 1er décembre, outil Musique, base Notion, go Brevo.','Semaine du 30/11 tournée vers les reels, générateur de propositions en route, refonte de Studio Insta en maquettes ; à faire : story et musique de Balance, « Run now » ce soir ; à décider : maquettes, carrousel du 1er décembre, reel du 4.'],
 ['2026-11-27','Ventre programmé à 15 h 30 ; 3 carrousels, guide Ventre et ManyChat VENTRE prêts ; à décider : 4 écrans de l’app, accès Brevo, page séance découverte.','Ventre publié à 15 h 31, guide et page ReFit en ligne, Brevo relié, mot-clé LEVIER ; à décider : go pour republier Ventre, go pour les e-mails Brevo demain matin.']
 ];
-const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30'],['2026-12-02','2027-01-01'],['2026-12-03','2027-01-02'],['2026-12-04','2027-01-03'],['2026-12-05','2027-01-06']];
+const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30'],['2026-12-02','2027-01-01'],['2026-12-03','2027-01-02'],['2026-12-04','2027-01-03'],['2026-12-05','2027-01-06'],['2026-12-06','2027-01-09']];
 /* Habitudes de travail de K (demande du 26/11) : heures de travail approximatives par jour travaillé (première à dernière activité, tous projets ; 20–24/11 = heures déclarées par K). Ajouter une ligne chaque soir. */
-const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10],['2026-12-01',9],['2026-12-02',7],['2026-12-03',9],['2026-12-04',6]];
+const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10],['2026-12-01',9],['2026-12-02',7],['2026-12-03',9],['2026-12-04',6],['2026-12-06',1]];
 function pace(){let t0=Date.now()-28*86400000,w=workdays.filter(([d])=>Date.parse(d+'T12:00:00+01:00')>=t0),first=Date.parse(w[0][0]+'T00:00:00+01:00'),span=Math.max(7,Math.ceil((Date.now()-first)/86400000)),hpd=w.reduce((v,x)=>v+x[1],0)/w.length,dpw=Math.min(7,w.length/span*7);return {hpd,dpw,perDay:hpd*dpw/7}}
 /* Synthèse par semaine (lundi→dimanche), calculée à partir des comptes-rendus du soir et des heures notées. Mot de la semaine : constante weekNotes, écrite le samedi soir. */
 const weekNotes={'2026-11-30':'Une semaine de finitions et de décisions : environ 41 h de travail et 11 mises en ligne, dont le nouveau lecteur de séance Refit, la fiche MITO avec vos mots, les mini-guides FRUCTOSE et MUSCLE et la connexion qui reste ouverte. Vous avez choisi Stripe, le médiateur CM2C et la feuille de route de l’hébergement. L’application serait prête vers le 6 janvier ; plusieurs choix vous attendent (MoveKit, lieu des sauvegardes, CM2C, Stripe).','2026-11-23':'Une semaine de lancement très dense : environ 53 h 30 de travail, 56 améliorations en ligne et 6 bloquants levés, dont les sauvegardes et le coach du jour réparé. Votre page Instagram a repris vie avec Ventre et Balance, et le tableau de bord sait maintenant calculer le budget pub. L’application serait prête vers le 22 décembre ; plusieurs réponses vous attendent (Instagram, Brevo, CGV), à prendre à votre rythme.'};
