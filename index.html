@@ -660,6 +660,17 @@ const repo={checks:{},remaining:{},priorities:{},sessions:[
 ]};
 /* Comptes-rendus du soir : le plus récent en premier. Rédigés par Claude chaque soir (sauf le dimanche). */
 const reports=[
+{day:'2026-12-10',title:'Compte-rendu du jeudi 10 décembre',badge:'Journée calme · Instagram seulement',
+lead:'Une journée sans travail sur l’application, mais Instagram continue d’avancer : le reel <b>« Ton assiette : muscle ou gras ? »</b> est parti ce matin, et votre grille à venir est prête. Le repos compte aussi.',
+stats:[['—','pas de travail mesuré sur l’application'],['0','mise en ligne dans Chrysalis'],['0','bloquant levé'],['0','tâche terminée']],
+parts:[
+['Date estimée',['L’application serait prête vers le <b>lundi 18 janvier</b>, trois jours plus tard qu’hier, donc une semaine après le lancement prévu le lundi 11 janvier : rien n’a avancé sur l’application depuis mardi, et chaque journée sans travail fait baisser votre rythme moyen. Il serait utile de décider bientôt : reprendre quelques journées pleines, retirer des tâches de la liste d’avant lancement, ou décaler la date.']],
+['Notoriété',['Publié ce matin à 11 h 40 : le reel « Ton assiette : muscle ou gras ? », vérifié sur le compte.','Le reel sur la densité calorique est raccourci à 8,5 s ; les 10 vidéos de respiration sont dans votre Médiathèque ; un bouton « Consignes pour l’image » est en ligne.','Grille à venir calculée avec les règles à jour ; prochain post : « Les 5 voleurs de muscle », vendredi 11/12.','L’analyse des posts d’hier n’a pas tourné, car l’iMac était en veille : gardez-le éveillé ce soir.']],
+['Vidéo Présentation Chrysalis',['Pas de point reçu aujourd’hui.']],
+['Tableau de bord Om-Holistic',['Pas de changement aujourd’hui.']],
+['En attente de vous',['Choisir comment tenir le lancement : journées pleines, tâches retirées, ou nouvelle date.','Valider l’« Avis du samedi » dans « Mes tâches », et acheter le panier MoveKit (28 vidéos, 111,72 €).','Instagram : votre oui pour la mesure à 48 h sur l’iMac (sinon les mesures dues aujourd’hui ne se font pas), l’ouverture du Cockpit au démarrage, et la mise en ligne de la grille à venir.','Toujours en attente : les phrases de voix du lecteur, Mes élastiques, le lieu des sauvegardes en France, CM2C, Stripe.']],
+['À vérifier sur votre téléphone',['Rien de nouveau aujourd’hui.']]
+]},
 {day:'2026-12-09',title:'Compte-rendu du mercredi 9 décembre',badge:'Journée calme · Instagram seulement',
 lead:'Une journée sans travail sur l’application, mais Instagram a avancé : <b>deux reels sont partis hier</b>, et chacun sera désormais <b>mesuré 48 h après sa sortie</b>. Souffler aussi fait partie du chemin.',
 stats:[['—','pas de travail mesuré sur l’application'],['0','mise en ligne dans Chrysalis'],['0','bloquant levé'],['0','tâche terminée']],
@@ -875,7 +886,7 @@ const notoriete=[
 ['2026-11-28','Balance publié à 12 h 16 avec LEVIER, Ventre republié hier soir, calendrier jusqu’au 27/12 dans Studio Insta ; à décider : carrousel du 1er décembre, outil Musique, base Notion, go Brevo.','Semaine du 30/11 tournée vers les reels, générateur de propositions en route, refonte de Studio Insta en maquettes ; à faire : story et musique de Balance, « Run now » ce soir ; à décider : maquettes, carrousel du 1er décembre, reel du 4.'],
 ['2026-11-27','Ventre programmé à 15 h 30 ; 3 carrousels, guide Ventre et ManyChat VENTRE prêts ; à décider : 4 écrans de l’app, accès Brevo, page séance découverte.','Ventre publié à 15 h 31, guide et page ReFit en ligne, Brevo relié, mot-clé LEVIER ; à décider : go pour republier Ventre, go pour les e-mails Brevo demain matin.']
 ];
-const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30'],['2026-12-02','2027-01-01'],['2026-12-03','2027-01-02'],['2026-12-04','2027-01-03'],['2026-12-05','2027-01-06'],['2026-12-06','2027-01-09'],['2026-12-07','2027-01-10'],['2026-12-08','2027-01-13'],['2026-12-09','2027-01-15']];
+const estimates=[['2026-11-26','2026-12-22'],['2026-11-27','2026-12-21'],['2026-11-28','2026-12-22'],['2026-11-29','2026-12-29'],['2026-11-30','2026-12-30'],['2026-12-01','2026-12-30'],['2026-12-02','2027-01-01'],['2026-12-03','2027-01-02'],['2026-12-04','2027-01-03'],['2026-12-05','2027-01-06'],['2026-12-06','2027-01-09'],['2026-12-07','2027-01-10'],['2026-12-08','2027-01-13'],['2026-12-09','2027-01-15'],['2026-12-10','2027-01-18']];
 /* Habitudes de travail de K (demande du 26/11) : heures de travail approximatives par jour travaillé (première à dernière activité, tous projets ; 20–24/11 = heures déclarées par K). Ajouter une ligne chaque soir. */
 const workdays=[['2026-11-20',1.5],['2026-11-22',5],['2026-11-23',5],['2026-11-24',5],['2026-11-25',10],['2026-11-26',12],['2026-11-27',12],['2026-11-28',9.5],['2026-11-29',11],['2026-11-30',10],['2026-12-01',9],['2026-12-02',7],['2026-12-03',9],['2026-12-04',6],['2026-12-06',1],['2026-12-07',6],['2026-12-08',3]];
 function pace(){let t0=Date.now()-28*86400000,w=workdays.filter(([d])=>Date.parse(d+'T12:00:00+01:00')>=t0),first=Date.parse(w[0][0]+'T00:00:00+01:00'),span=Math.max(7,Math.ceil((Date.now()-first)/86400000)),hpd=w.reduce((v,x)=>v+x[1],0)/w.length,dpw=Math.min(7,w.length/span*7);return {hpd,dpw,perDay:hpd*dpw/7}}
