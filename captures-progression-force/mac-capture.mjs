@@ -21,23 +21,17 @@ const scrollToTitle=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2'
 const foldOpen=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);return h?.closest('details')?.open??null;},t);
 const clickFold=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);h?.closest('details')?.querySelector('summary')?.click();},t);
 const go=async domaine=>{await p.goto('http://localhost:8767/screen-models/suivi-domaine.html?domaine='+domaine+'&utilisatrice='+id);await p.waitForTimeout(2500);};
-const assid='Ton assiduité';
-await go('force');
-if(await foldOpen(assid)){await clickFold(assid);await p.waitForTimeout(300);}
-console.log('assiduité ouverte (capture 1) :',await foldOpen(assid));
-await p.screenshot({path:out+'/force-haut-assiduite-fermee.png'});
-await clickFold(assid);await p.waitForTimeout(400);console.log('assiduité ouverte (capture 2) :',await foldOpen(assid));
-await p.screenshot({path:out+'/force-assiduite-ouverte.png'});
-// Le vrai hub Suivi, pour voir l'icône Force parmi les autres tuiles.
+// Hub Suivi entier, puis ouverture du Suivi Force par sa tuile (vrai parcours).
 await p.goto('http://localhost:8767/screen-models/evolution.html?utilisatrice='+id);await p.waitForTimeout(2500);
-console.log('tuiles du hub :',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].map(a=>a.textContent.trim()).filter(Boolean))));
-await p.screenshot({path:out+'/hub-suivi.png',fullPage:true});
-// Icône Force à la taille d'une tuile, à côté de trois vraies icônes de tuiles du Suivi.
-const size=await p.evaluate(()=>{const img=document.querySelector('[data-client-hub="evolution"] img');return img?Math.round(img.getBoundingClientRect().width):56;});
-console.log('taille d’icône de tuile (px) :',size);
-const tiles=await p.evaluate(()=>['Mesures corporelles','Activité physique','Sommeil'].map(n=>{const a=[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].find(a=>a.textContent.trim().startsWith(n));return [n,a?.querySelector('img')?.getAttribute('src')||''];}));
-console.log('icônes des tuiles :',JSON.stringify(tiles));
-await p.setContent(`<body style="margin:0;background:#F4F0F4;font:600 13px system-ui;color:#342E2A"><div style="display:flex;gap:22px;padding:28px 18px;justify-content:center">${[['Force','/media/follow-up-icons/v1/force.png'],...tiles].map(([n,src])=>`<div style="text-align:center;width:72px"><img src="${new URL(src,'http://localhost:8767/screen-models/').href}" style="width:${size}px;height:${size}px;object-fit:contain;display:block;margin:0 auto 8px"><div>${n}</div></div>`).join('')}</div></body>`);
-await p.waitForTimeout(800);
-await p.screenshot({path:out+'/icone-force-taille-tuile.png',clip:{x:0,y:0,width:390,height:150}});
+const hubTiles=await p.evaluate(()=>[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].map(a=>a.textContent.trim().split(/[A-ZÉ][a-zé]+ (?=T|L|C)/)[0]||a.textContent.trim()));
+console.log('tuiles du hub :',hubTiles.length,JSON.stringify(hubTiles.map(t=>t.slice(0,22))));
+await p.screenshot({path:out+'/hub-suivi-haut.png'});
+await p.evaluate(()=>{const a=[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].find(a=>a.textContent.trim().startsWith('Force'));a?.scrollIntoView({block:'center'});});await p.waitForTimeout(400);
+await p.screenshot({path:out+'/hub-suivi.png'});
+const forceTile=p.locator('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button').filter({hasText:/^\s*Force/});
+if(await forceTile.count()){await forceTile.first().click();await p.waitForTimeout(2500);console.log('page ouverte depuis la tuile :',new URL(p.url()).pathname+new URL(p.url()).search.split('&')[0]);}
+else{console.log('ERREUR tuile Force introuvable ; ouverture directe');await p.goto('http://localhost:8767/screen-models/suivi-force.html?domaine=force&utilisatrice='+id);await p.waitForTimeout(2500);}
+await p.screenshot({path:out+'/force-haut.png'});
+await go('activite-physique');
+await p.screenshot({path:out+'/activite-physique.png'});
 await b.close();server.close();console.log('OK');
