@@ -6,6 +6,7 @@ const files=publicFilesFor(),root=process.cwd(),history={"plannedPerWeek":3,"rea
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json','.jpg':'image/jpeg'};
 const server=createServer((q,r)=>{const u=new URL(q.url,'http://x');
  if(u.pathname.includes('/renforcement/historique')){r.writeHead(200,{'content-type':'application/json'});return r.end(JSON.stringify(history));}
+ if(u.pathname.endsWith('/mesures')&&u.searchParams.get('from')){r.writeHead(200,{'content-type':'application/json'});return r.end(JSON.stringify({weights:[{day:'2026-11-17',weightKg:68.4},{day:'2026-12-10',weightKg:68.1}],measurements:{first:{day:'2026-11-16',waistCm:92,thighCm:55},latest:{day:'2026-12-07',waistCm:90,thighCm:55.5},history:[]}}));}
  if(u.pathname.startsWith('/api/')){r.writeHead(200,{'content-type':'application/json'});return r.end('{}');}
  const p=files[u.pathname]?resolve(root,files[u.pathname]):join(root,'static',decodeURIComponent(u.pathname));
  if(existsSync(p)&&statSync(p).isFile()){r.writeHead(200,{'content-type':types[extname(p)]||'application/octet-stream'});return r.end(readFileSync(p));}
@@ -15,9 +16,9 @@ const out=process.argv[2]||'captures';mkdirSync(out,{recursive:true});
 const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],timezoneId:'Europe/Paris'});const p=await c.newPage();
 p.on('pageerror',e=>console.log('ERREUR',e.message));
 const id='11111111-1111-4111-8111-111111111111';
-for(const [name,domaine] of [['suivi-renforcement','renforcement'],['suivi-mesures-reference','mesures'],['suivi-activite-reference','activite-physique']]){
+for(const [name,domaine] of [['suivi-renforcement','renforcement']]){
  await p.goto('http://localhost:8767/screen-models/suivi-domaine.html?domaine='+domaine+'&utilisatrice='+id);await p.waitForTimeout(2500);
  await p.screenshot({path:out+'/'+name+'.png'});
- if(domaine==='renforcement'){await p.evaluate(()=>[...document.querySelectorAll('h2')].find(h=>h.textContent==='Tes exercices')?.scrollIntoView({block:'start'}));await p.waitForTimeout(300);await p.screenshot({path:out+'/'+name+'-bas.png'});}
+ let i=2;for(const title of ['Ta force maximale estimée','Ton corps depuis le début','Tes exercices']){await p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent===t);if(h)window.scrollBy(0,h.getBoundingClientRect().top-330);},title);await p.waitForTimeout(400);await p.screenshot({path:out+'/'+name+'-'+(i++)+'.png'});}
 }
 await b.close();server.close();console.log('OK');
