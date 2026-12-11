@@ -21,16 +21,23 @@ const scrollToTitle=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2'
 const foldOpen=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);return h?.closest('details')?.open??null;},t);
 const clickFold=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);h?.closest('details')?.querySelector('summary')?.click();},t);
 const go=async domaine=>{await p.goto('http://localhost:8767/screen-models/suivi-domaine.html?domaine='+domaine+'&utilisatrice='+id);await p.waitForTimeout(2500);};
-const force='Ta force maximale estimée';
-await go('renforcement');
-await p.screenshot({path:out+'/suivi-renforcement-haut.png'});
-if(!await scrollToTitle(force))console.log('ERREUR titre introuvable :',force);
-if(await foldOpen(force)){await clickFold(force);await p.waitForTimeout(300);await scrollToTitle(force);}
-await p.waitForTimeout(400);console.log('force ouverte (capture 2) :',await foldOpen(force));
-await p.screenshot({path:out+'/suivi-renforcement-force-fermee.png'});
-await clickFold(force);await p.waitForTimeout(400);await scrollToTitle(force);await p.waitForTimeout(400);console.log('force ouverte (capture 3) :',await foldOpen(force));
-await p.screenshot({path:out+'/suivi-renforcement-force-ouverte.png'});
-await go('activite-physique');
-console.log('autre suivi, défilement :',await p.evaluate(()=>{const h=document.querySelector('h2.chr-section-title')||document.querySelector('h2');let e=h?.parentElement;while(e&&!(e.scrollHeight>e.clientHeight&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const box=e||document.scrollingElement;box.scrollBy(0,700);return box.scrollTop;}));
-await p.waitForTimeout(400);await p.screenshot({path:out+'/autre-suivi-defile.png'});
+const assid='Ton assiduité';
+await go('force');
+if(await foldOpen(assid)){await clickFold(assid);await p.waitForTimeout(300);}
+console.log('assiduité ouverte (capture 1) :',await foldOpen(assid));
+await p.screenshot({path:out+'/force-haut-assiduite-fermee.png'});
+await clickFold(assid);await p.waitForTimeout(400);console.log('assiduité ouverte (capture 2) :',await foldOpen(assid));
+await p.screenshot({path:out+'/force-assiduite-ouverte.png'});
+// Le vrai hub Suivi, pour voir l'icône Force parmi les autres tuiles.
+await p.goto('http://localhost:8767/screen-models/evolution.html?utilisatrice='+id);await p.waitForTimeout(2500);
+console.log('tuiles du hub :',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].map(a=>a.textContent.trim()).filter(Boolean))));
+await p.screenshot({path:out+'/hub-suivi.png',fullPage:true});
+// Icône Force à la taille d'une tuile, à côté de trois vraies icônes de tuiles du Suivi.
+const size=await p.evaluate(()=>{const img=document.querySelector('[data-client-hub="evolution"] img');return img?Math.round(img.getBoundingClientRect().width):56;});
+console.log('taille d’icône de tuile (px) :',size);
+const tiles=await p.evaluate(()=>['Mesures corporelles','Activité physique','Sommeil'].map(n=>{const a=[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].find(a=>a.textContent.trim().startsWith(n));return [n,a?.querySelector('img')?.getAttribute('src')||''];}));
+console.log('icônes des tuiles :',JSON.stringify(tiles));
+await p.setContent(`<body style="margin:0;background:#F4F0F4;font:600 13px system-ui;color:#342E2A"><div style="display:flex;gap:22px;padding:28px 18px;justify-content:center">${[['Force','/media/follow-up-icons/v1/force.png'],...tiles].map(([n,src])=>`<div style="text-align:center;width:72px"><img src="${new URL(src,'http://localhost:8767/screen-models/').href}" style="width:${size}px;height:${size}px;object-fit:contain;display:block;margin:0 auto 8px"><div>${n}</div></div>`).join('')}</div></body>`);
+await p.waitForTimeout(800);
+await p.screenshot({path:out+'/icone-force-taille-tuile.png',clip:{x:0,y:0,width:390,height:150}});
 await b.close();server.close();console.log('OK');
