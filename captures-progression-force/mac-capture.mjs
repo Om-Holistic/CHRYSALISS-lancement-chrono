@@ -16,9 +16,21 @@ const out=process.argv[2]||'captures';mkdirSync(out,{recursive:true});
 const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],timezoneId:'Europe/Paris'});const p=await c.newPage();
 p.on('pageerror',e=>console.log('ERREUR',e.message));
 const id='11111111-1111-4111-8111-111111111111';
-for(const [name,domaine] of [['suivi-renforcement','renforcement']]){
- await p.goto('http://localhost:8767/screen-models/suivi-domaine.html?domaine='+domaine+'&utilisatrice='+id);await p.waitForTimeout(2500);
- await p.screenshot({path:out+'/'+name+'.png'});
- let i=2;for(const title of ['Ta force maximale estimée','Ton corps depuis le début','Tes exercices']){await p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent===t);if(h)window.scrollBy(0,h.getBoundingClientRect().top-330);},title);await p.waitForTimeout(400);await p.screenshot({path:out+'/'+name+'-'+(i++)+'.png'});}
-}
+// Défilement : la page défile dans un conteneur, pas dans la fenêtre ; on cherche donc le parent qui défile.
+const scrollToTitle=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);if(!h)return false;h.scrollIntoView({block:'start'});let e=h.parentElement;while(e&&!(e.scrollHeight>e.clientHeight&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)))e=e.parentElement;(e||document.scrollingElement).scrollBy(0,-330);return true;},t);
+const foldOpen=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);return h?.closest('details')?.open??null;},t);
+const clickFold=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);h?.closest('details')?.querySelector('summary')?.click();},t);
+const go=async domaine=>{await p.goto('http://localhost:8767/screen-models/suivi-domaine.html?domaine='+domaine+'&utilisatrice='+id);await p.waitForTimeout(2500);};
+const force='Ta force maximale estimée';
+await go('renforcement');
+await p.screenshot({path:out+'/suivi-renforcement-haut.png'});
+if(!await scrollToTitle(force))console.log('ERREUR titre introuvable :',force);
+if(await foldOpen(force)){await clickFold(force);await p.waitForTimeout(300);await scrollToTitle(force);}
+await p.waitForTimeout(400);console.log('force ouverte (capture 2) :',await foldOpen(force));
+await p.screenshot({path:out+'/suivi-renforcement-force-fermee.png'});
+await clickFold(force);await p.waitForTimeout(400);await scrollToTitle(force);await p.waitForTimeout(400);console.log('force ouverte (capture 3) :',await foldOpen(force));
+await p.screenshot({path:out+'/suivi-renforcement-force-ouverte.png'});
+await go('activite-physique');
+console.log('autre suivi, défilement :',await p.evaluate(()=>{const h=document.querySelector('h2.chr-section-title')||document.querySelector('h2');let e=h?.parentElement;while(e&&!(e.scrollHeight>e.clientHeight&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const box=e||document.scrollingElement;box.scrollBy(0,700);return box.scrollTop;}));
+await p.waitForTimeout(400);await p.screenshot({path:out+'/autre-suivi-defile.png'});
 await b.close();server.close();console.log('OK');
