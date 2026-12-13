@@ -21,17 +21,22 @@ const scrollToTitle=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2'
 const foldOpen=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);return h?.closest('details')?.open??null;},t);
 const clickFold=t=>p.evaluate(t=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.trim()===t);h?.closest('details')?.querySelector('summary')?.click();},t);
 const go=async domaine=>{await p.goto('http://localhost:8767/screen-models/suivi-domaine.html?domaine='+domaine+'&utilisatrice='+id);await p.waitForTimeout(2500);};
-// Hub Suivi entier, puis ouverture du Suivi Force par sa tuile (vrai parcours).
+// Hub Suivi défilé jusqu'à la tuile Force, menu latéral avec la rubrique Suivi dépliée, puis haut du Suivi Force.
 await p.goto('http://localhost:8767/screen-models/evolution.html?utilisatrice='+id);await p.waitForTimeout(2500);
-const hubTiles=await p.evaluate(()=>[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].map(a=>a.textContent.trim().split(/[A-ZÉ][a-zé]+ (?=T|L|C)/)[0]||a.textContent.trim()));
-console.log('tuiles du hub :',hubTiles.length,JSON.stringify(hubTiles.map(t=>t.slice(0,22))));
-await p.screenshot({path:out+'/hub-suivi-haut.png'});
-await p.evaluate(()=>{const a=[...document.querySelectorAll('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button')].find(a=>a.textContent.trim().startsWith('Force'));a?.scrollIntoView({block:'center'});});await p.waitForTimeout(400);
-await p.screenshot({path:out+'/hub-suivi.png'});
-const forceTile=p.locator('[data-client-hub="evolution"] a, [data-client-hub="evolution"] button').filter({hasText:/^\s*Force/});
-if(await forceTile.count()){await forceTile.first().click();await p.waitForTimeout(2500);console.log('page ouverte depuis la tuile :',new URL(p.url()).pathname+new URL(p.url()).search.split('&')[0]);}
-else{console.log('ERREUR tuile Force introuvable ; ouverture directe');await p.goto('http://localhost:8767/screen-models/suivi-force.html?domaine=force&utilisatrice='+id);await p.waitForTimeout(2500);}
+const tileSel='[data-client-hub="evolution"] a, [data-client-hub="evolution"] button';
+await p.evaluate(s=>{const a=[...document.querySelectorAll(s)].find(a=>a.textContent.trim().startsWith('Force'));a?.scrollIntoView({block:'center'});},tileSel);await p.waitForTimeout(400);
+console.log('tailles des icônes de tuiles :',JSON.stringify(await p.evaluate(s=>[...document.querySelectorAll(s)].map(a=>{const i=a.querySelector('img');if(!i)return null;const r=i.getBoundingClientRect();return [a.textContent.trim().slice(0,14),Math.round(r.width),Math.round(r.height),i.naturalWidth+'x'+i.naturalHeight];}).filter(Boolean),tileSel)));
+await p.screenshot({path:out+'/hub-suivi-force.png'});
+await p.evaluate(()=>window.scrollTo(0,0));
+const trig=p.locator('.chr-app-menu-trigger').first();
+if(await trig.count()){await trig.click();await p.waitForTimeout(600);
+ const items=await p.evaluate(()=>[...document.querySelectorAll('.chr-app-menu-domain-toggle,[data-domain-toggle]')].map(b=>b.closest('li,div')?.textContent.trim().slice(0,30)));console.log('rubriques du menu :',JSON.stringify(items));
+ const suivi=p.locator('[data-domain-toggle]').filter({has:p.locator('xpath=..')}).locator('xpath=.').nth(0);
+ const ok=await p.evaluate(()=>{const t=[...document.querySelectorAll('[data-domain-toggle]')].find(b=>(b.closest('li')||b.parentElement).textContent.includes('Suivi'));if(!t)return false;if(t.getAttribute('aria-expanded')!=='true')t.click();(t.closest('li')||t.parentElement).scrollIntoView({block:'start'});return true;});
+ await p.waitForTimeout(600);console.log('rubrique Suivi dépliée :',ok);
+ console.log('Force dans le menu :',await p.evaluate(()=>[...document.querySelectorAll('.chr-app-menu a, nav a, [role="dialog"] a')].some(a=>a.textContent.trim().startsWith('Force'))));
+ await p.screenshot({path:out+'/menu-suivi.png'});
+}else console.log('ERREUR bouton du menu introuvable');
+await p.goto('http://localhost:8767/screen-models/suivi-force.html?domaine=force&utilisatrice='+id);await p.waitForTimeout(2500);
 await p.screenshot({path:out+'/force-haut.png'});
-await go('activite-physique');
-await p.screenshot({path:out+'/activite-physique.png'});
 await b.close();server.close();console.log('OK');
