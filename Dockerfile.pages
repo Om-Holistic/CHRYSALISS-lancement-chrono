@@ -1,0 +1,4 @@
+FROM caddy:2-alpine
+COPY Caddyfile.pages /etc/caddy/Caddyfile
+COPY . /srv
+RUN rm -f /srv/Caddyfile.pages /srv/Dockerfile.pages /srv/fly.pages.toml

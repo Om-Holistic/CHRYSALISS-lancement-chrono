@@ -1,0 +1,13 @@
+# Sert la page en privé : mot de passe demandé (utilisateur karine).
+# Le mot de passe est rangé dans le Trousseau du Mac, entrée « om-pages-karine ».
+:8080 {
+	root * /srv
+	basic_auth {
+		karine {$PAGES_PASSWORD_HASH}
+	}
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	file_server
+}

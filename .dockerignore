@@ -1,0 +1,7 @@
+.git
+.github
+sync-server
+tests
+scripts
+node_modules
+README.md
