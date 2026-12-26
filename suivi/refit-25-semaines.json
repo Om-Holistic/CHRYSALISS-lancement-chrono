@@ -1,0 +1,230 @@
+{
+ "tache": "chrysalis-suivi-refit-25-semaines",
+ "taches": [
+  {
+   "groupe": "avant",
+   "quoi": "Regarder les captures du niveau 1 et dire « publie »",
+   "qui": "Vous",
+   "quand": "Dès que possible",
+   "chrono": "REFIT — Niveau 1 refait en 4 blocs",
+   "mesTaches": "chrysalis-refit-n1-captures"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Payer la vidéo « Hip Circles » (3,99 €) pour le nouvel échauffement",
+   "qui": "Vous",
+   "quand": "Avant le 4 janv.",
+   "mesTaches": "chrysalis-video-hip-circles"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Nouvel échauffement de 5 minutes, dès la vidéo payée",
+   "qui": "Claude",
+   "quand": "8 janv.",
+   "chrono": "REFIT — Nouvel échauffement de 5 minutes"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Parcours de 25 semaines dans l’appli (« Semaine X sur 24 »)",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "MOTEUR — Les phases des 12 semaines"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Bilan de départ avec les 5 tests, puis 6 autres bilans",
+   "qui": "Claude",
+   "quand": "11 janv. (départ), 8 févr. (S4)",
+   "chrono": "BILAN — Nouveau bilan semaines 1, 4, 8 et 12"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Question d’effort et Suivi Force",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "REFIT — Mettre en ligne ensemble la question d"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Semaine d’accueil Refit",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "SEMAINE D'ACCUEIL — Parcours de 7 jours"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Remplacer « 12 semaines » partout (13 endroits)",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "TEXTES — Remplacer « 12 semaines »"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Page de vente de l’équipe fondatrice (vous la validez à la fin)",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "Alpha : page de vente ReFit « Rejoins ReFit »"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Liens de paiement 60 € et 3 × 25 €, refaits en 25 semaines",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "Liens Stripe réels, équipe fondatrice"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Accès envoyé et 3 fois arrêté tout seul après le paiement",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "PAIEMENT — Mettre en ligne la réception"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "CGV et confidentialité à jour (25 semaines, accès, mois offert)",
+   "qui": "Claude",
+   "quand": "11 janv.",
+   "chrono": "Rédiger les CGV et la confidentialité — brouillon"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Adhérer au médiateur CM2C",
+   "qui": "Vous",
+   "quand": "11 janv.",
+   "mesTaches": "chrysalis-cgv-mediateur-annulation"
+  },
+  {
+   "groupe": "avant",
+   "quoi": "Vérifier vendeur et encaissement : CGV au nom de la LLC, argent sur votre Stripe",
+   "qui": "Vous",
+   "quand": "11 janv.",
+   "chrono": "CGV — À faire vérifier avant d'ouvrir la vente"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Semaine joker : 2 par parcours, 1 par étape",
+   "qui": "Claude",
+   "quand": "1er févr. (semaine 3)",
+   "chrono": "Semaines joker (K, 26/12)"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Versions plus dures du niveau 1",
+   "qui": "Claude",
+   "quand": "8 févr.",
+   "chrono": "REFIT — Paliers de progression"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Niveau 2, nouvelle version",
+   "qui": "Claude",
+   "quand": "8 févr.",
+   "chrono": "REFIT — Niveau 2 passé au même crible"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Proposition des haltères au bilan S4",
+   "qui": "Claude",
+   "quand": "8 févr.",
+   "chrono": "REFIT — Bilan semaine 4 : proposition"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Options Bras et Capital osseux",
+   "qui": "Claude",
+   "quand": "8 févr.",
+   "chrono": "REFIT — Coder les options Bras"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Rappel « revoir les protéines » à chaque bilan",
+   "qui": "Claude",
+   "quand": "8 févr.",
+   "chrono": "PROTÉINES — À chaque bilan"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Montrer aux fondatrices ce qui change grâce à leurs avis",
+   "qui": "Claude",
+   "quand": "Février",
+   "chrono": "FONDATRICES — Leur montrer"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "12 mois d’accès pour les 10 fondatrices",
+   "qui": "Claude",
+   "quand": "Février",
+   "chrono": "FONDATRICES — Donner 12 mois"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Cadrer votre temps de suivi par cliente",
+   "qui": "Vous et Claude",
+   "quand": "Avant l’offre à 249 €",
+   "chrono": "SUIVI — Cadrer avec K"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Page et liens de l’offre à 249 € ou 3 × 83 €",
+   "qui": "Claude",
+   "quand": "Quand les 10 places sont prises",
+   "chrono": "OFFRE À 249 €"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Choisir : haltères réglables ou 2e coffret plus lourd",
+   "qui": "Vous",
+   "quand": "Mars",
+   "chrono": "HALTÈRES — Question à K"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Étape 2 : nouvelles séances A, B, C (semaines 13 à 24)",
+   "qui": "Claude",
+   "quand": "Fin mars",
+   "chrono": "ÉTAPE 2 — Nouvelles séances"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Niveau 3",
+   "qui": "Claude",
+   "quand": "Fin mars",
+   "chrono": "NIVEAU 3 — Proposé"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Nouvelles phrases du coaching",
+   "qui": "Claude",
+   "quand": "Mi-avril",
+   "chrono": "COACHING — Ajouter des phrases"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Bilan final S24 et écran de fin",
+   "qui": "Claude",
+   "quand": "Fin juin",
+   "chrono": "Créer le bilan des 84 jours"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "1 mois de CHRYSALISS offert, sans prélèvement automatique",
+   "qui": "Claude",
+   "quand": "Fin juin",
+   "chrono": "MOIS OFFERT — Dans l"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Données conservées si la cliente ne s’abonne pas",
+   "qui": "Claude",
+   "quand": "Fin juin",
+   "chrono": "DONNÉES — Garder"
+  },
+  {
+   "groupe": "apres",
+   "quoi": "Abonnement CHRYSALISS prêt",
+   "qui": "Claude",
+   "quand": "Début août",
+   "chrono": "Accueil d’une cliente abonnée à Chrysalis seule"
+  }
+ ]
+}

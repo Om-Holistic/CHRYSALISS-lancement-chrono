@@ -23,4 +23,6 @@ const {execFileSync}=require('child_process');
 const curl=(a,input)=>{const o=execFileSync('curl',['-s','-w','\n%{http_code}',...a],{encoding:'utf8',input}).trimEnd().split('\n');const code=o.pop();return {code,body:o.join('\n')}};
 const g=curl([API]);const v=g.code==='200'?JSON.parse(g.body)._v:undefined;
 const r=curl(['-X','PUT','-H','content-type: application/json','--data-binary','@-',API],JSON.stringify(v?{...d,ifVersion:v}:d));
-console.log(r.code,r.body.slice(0,120));if(!/^20/.test(r.code))process.exit(1)})();
+console.log(r.code,r.body.slice(0,120));if(!/^20/.test(r.code))process.exit(1);
+// Liste de suivi des décisions Refit du 26/12 (même envoi, deux fois par jour).
+require("./envoyer-suivi-refit.js")})();
